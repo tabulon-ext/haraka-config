@@ -14,7 +14,7 @@
     "node": ">= 12"
   },
   "dependencies": {
-    "js-yaml": "^4.1.0"
+    "js-yaml": "^5.3.0"
   },
   "optionalDependencies": {
     "hjson": "^3.2.0"
