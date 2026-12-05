@@ -1,29 +1,25 @@
+import assert from 'node:assert'
+import { beforeEach, describe, it } from 'node:test'
+import * as structured_reader from '../../lib/readers/structured.js'
 
-const assert = require('assert')
-
-beforeEach(function (done) {
-    this.json = require('../../readers/json');
-    done();
+beforeEach(function () {
+  this.json = structured_reader
 })
 
 describe('json', function () {
+  it('module is required', function () {
+    assert.ok(this.json)
+  })
 
-    it('module is required', function (done) {
-        assert.ok(this.json);
-        done();
-    })
+  it('has a load function', function () {
+    assert.ok(typeof this.json.load === 'function')
+  })
 
-    it('has a load function', function (done) {
-        assert.ok(typeof this.json.load === 'function');
-        done();
-    })
-
-    it('loads the test JSON file', function (done) {
-        const result = this.json.load('test/config/test.json');
-        // console.log(result);
-        assert.equal(result.matt, 'waz here');
-        assert.ok(result.array.length);
-        assert.ok(result.objecty['has a property']);
-        done();
-    })
+  it('loads the test JSON file', function () {
+    const result = this.json.load('test/config/test.json', 'json')
+    // console.log(result);
+    assert.equal(result.matt, 'waz here')
+    assert.ok(result.array.length)
+    assert.ok(result.objecty['has a property'])
+  })
 })
